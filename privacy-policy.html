@@ -16,7 +16,7 @@
 <body>
 <main>
   <h1>Privacy Policy — Internet Speed Test</h1>
-  <p class="updated">Last updated: October 28, 2026</p>
+  <p class="updated">Last updated: November 14, 2026</p>
 
   <p>
     This Privacy Policy describes how the standalone Android application
@@ -58,6 +58,7 @@
     connection metadata necessary to deliver the response, which typically includes your
     device’s public IP address, approximate timing/size of the transfer, and ordinary
     HTTP request metadata. ToolsLibrary operates these endpoints to provide the speed test.
+    ToolsLibrary does not use that connection metadata to build an advertising profile.
   </p>
   <p>
     Based on the current server design described for these probes, the upload body is not
@@ -67,12 +68,12 @@
   <h2>4. What stays on your device</h2>
   <p>
     Speed-test results can be saved in a local history database on the device.
-    The app can also store an internet-plan note, a test-spot name, and a schedule
-    for later tests on the device. This history is not uploaded to a ToolsLibrary account.
-    There is no sign-in and no cloud sync of that history.
+    The app can also store an internet-plan note, a test-spot name, renamed local-network
+    device labels, and a schedule for later tests on the device. This history is not uploaded
+    to a ToolsLibrary account. There is no sign-in and no cloud sync of that history.
   </p>
   <p>
-    You can choose to share a completed result through Android’s share sheet.
+    You can choose to share a completed result or export history through Android’s share sheet.
     That send is started by you and goes to the app you pick.
   </p>
   <p>
@@ -82,27 +83,42 @@
     a result only when Android itself returns one. On most devices that name is redacted
     unless the system already allows it.
   </p>
+  <p>
+    Local network device discovery runs only when you start a scan. Discovery stays on your
+    local network. The app does not upload discovered device lists to ToolsLibrary.
+  </p>
 
   <h2>5. Permissions</h2>
   <p>The app requests:</p>
   <ul>
-    <li><strong>INTERNET</strong> — required to contact the ToolsLibrary test server and to load an advertisement when one is allowed</li>
+    <li><strong>INTERNET</strong> — required to contact the ToolsLibrary test server and to load advertisements when allowed</li>
     <li><strong>ACCESS_NETWORK_STATE</strong> — to detect connectivity / network type on the device</li>
     <li><strong>POST_NOTIFICATIONS</strong> — to show a notification for a test you scheduled, after you allow notifications</li>
+    <li><strong>RECEIVE_BOOT_COMPLETED</strong> — to restore a scheduled speed-test reminder after the device restarts</li>
   </ul>
   <p>
     The Google Mobile Ads SDK also declares <strong>AD_ID</strong>
     (<code>com.google.android.gms.permission.AD_ID</code>) so it can read the Android
     advertising ID when ads are requested. The app does not declare location, contacts,
-    phone-state, camera, microphone, photos, or file permissions for the speed test.
+    phone-state, camera, microphone, photos, or broad file permissions for the speed test.
   </p>
 
   <h2>6. Advertising, analytics, and third-party SDKs</h2>
   <p>
-    Release builds can show one Google AdMob banner on the home screen when the screen
-    is idle or showing a completed result. The banner is removed while a speed test,
-    stability test, or LAN scan is running. The app does not show interstitial, native,
-    or rewarded ads.
+    Release builds use <strong>Google AdMob</strong> (Google Mobile Ads SDK) to show
+    advertisements that support ongoing development. Depending on the screen and feature,
+    the app may show:
+  </p>
+  <ul>
+    <li>a banner on the home / tools experience when the screen is idle or showing a completed result</li>
+    <li>interstitial ads at selected moments (for example after opening Trends, after certain feature access, after a completed speed test, or after a LAN scan)</li>
+    <li>a native ad card on a completed speed-test result when that placement is allowed</li>
+  </ul>
+  <p>
+    Ads are suppressed while a speed test, stability test, or LAN scan measurement is actively running,
+    according to the app’s placement rules. The app may also have rewarded / rewarded-interstitial
+    ad unit IDs configured in AdMob; those formats are not currently presented as rewarded unlock ads
+    in the user interface.
   </p>
   <p>
     Before requesting an ad, the app uses Google’s User Messaging Platform (UMP) SDK.
@@ -114,12 +130,26 @@
   </p>
   <p>
     When an ad is requested, the Google Mobile Ads SDK can collect and share, for
-    advertising, measurement, and fraud prevention: the device IP address (which can be
-    used to estimate a general location), ad and app interactions such as a tap on an ad,
-    diagnostic information about the SDK, and device or account identifiers including the
-    Android advertising ID and app set ID. You can reset or delete the advertising ID in
-    Android settings. Google describes this collection in its Mobile Ads SDK Play data
-    disclosure. Ad requests use HTTPS.
+    advertising, analytics, and fraud prevention:
+  </p>
+  <ul>
+    <li>IP address (which may be used to estimate approximate location)</li>
+    <li>app / ad interactions (such as app launch signals and ad taps)</li>
+    <li>diagnostic information about the app and SDK</li>
+    <li>device or other identifiers, including the Android advertising ID, app set ID, and, if applicable, other identifiers related to signed-in accounts on the device</li>
+  </ul>
+  <p>
+    You can reset or delete the advertising ID in Android settings. Google describes this
+    collection in its
+    <a href="https://developers.google.com/admob/android/privacy/play-data-disclosure">Mobile Ads SDK Play data disclosure</a>
+    for the SDK version used by this app. Ad traffic uses HTTPS (TLS).
+  </p>
+  <p>
+    The app includes the <strong>Meta Audience Network</strong> mediation adapter so AdMob may
+    serve ads from Meta’s Audience Network. When that adapter participates in an ad request,
+    Meta may receive device identifiers, device attributes, networking information such as IP
+    address, and ad-performance information for advertising and measurement. Meta’s processing
+    is described in Meta’s Audience Network / Facebook SDK data-practice materials.
   </p>
   <p>
     The app does not integrate Firebase, Google Analytics, or a crash-reporting SDK.
@@ -140,26 +170,60 @@
     identity details to run a speed test.
   </p>
 
-  <h2>8. Children</h2>
+  <h2>8. Your choices and deletion</h2>
+  <p>
+    <strong>Internet Speed Test</strong> by ToolsLibrary does not create a ToolsLibrary user
+    account. Most app data for this product stays on your device.
+  </p>
+  <p><strong>How to delete on-device app data</strong></p>
+  <ol>
+    <li>Open the app and clear test history from History (where available), or</li>
+    <li>On your Android device, open Settings → Apps → Internet Speed Test → Storage → Clear data, or</li>
+    <li>Uninstall the app.</li>
+  </ol>
+  <p>
+    Clearing storage or uninstalling removes locally stored test history, schedules, test spots,
+    plan notes, and related preferences from that device.
+  </p>
+  <p><strong>How to request help with a privacy or deletion request</strong></p>
+  <ol>
+    <li>Email <a href="mailto:support@toolslibrary.net">support@toolslibrary.net</a> from a contact address you control.</li>
+    <li>Include the app name <strong>Internet Speed Test</strong>, the package name
+      <code>net.toolslibrary.internetspeedtest</code>, and what you want deleted or reviewed.</li>
+    <li>We will respond and help route the request for data we control. Advertising identifiers and
+      ad-related data held by Google or Meta are controlled by those companies; we will point you to
+      their privacy / ad-settings tools where applicable.</li>
+  </ol>
+  <p>
+    Where Google’s privacy messaging requires it, you can also open <strong>Ad privacy options</strong>
+    from Support or About in the app. You can reset or delete your Android advertising ID in system
+    settings.
+  </p>
+  <p>
+    We do not operate a cloud ToolsLibrary account profile for this app, so there is no separate
+    “delete account” product flow beyond the on-device steps and the email request process above.
+  </p>
+
+  <h2>9. Children</h2>
   <p>
     Internet Speed Test is a general-audience utility and is not directed at children.
     A device that uses the app may still request an advertisement as described in section 6.
     The app does not ask children to create an account or to enter their name or email.
   </p>
 
-  <h2>9. Security</h2>
+  <h2>10. Security</h2>
   <p>
-    Speed-test traffic uses HTTPS. No method of transmission is completely secure.
-    Use official app stores and keep your device updated.
+    Speed-test and ad-related network traffic use HTTPS. No method of transmission is
+    completely secure. Use official app stores and keep your device updated.
   </p>
 
-  <h2>10. Changes</h2>
+  <h2>11. Changes</h2>
   <p>
     We may update this policy as the product evolves. The “Last updated” date at the top
     of this page will change when we do.
   </p>
 
-  <h2>11. Contact</h2>
+  <h2>12. Contact</h2>
   <p>
     Internet Speed Test (Android)<br />
     Package: <code>net.toolslibrary.internetspeedtest</code><br />
