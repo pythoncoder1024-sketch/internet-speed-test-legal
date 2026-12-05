@@ -38,31 +38,47 @@
   <h2>2. What the app does</h2>
   <p>
     Internet Speed Test measures an <strong>approximate</strong> connection speed between your
-    device and the ToolsLibrary-owned test server at <code>https://toolslibrary.net</code>
-    by running ping, download, and upload measurements when you start a test.
+    device and a test server by running ping, download, and upload measurements when you start a test.
+    Those measurements are made over HTTPS to Cloudflare’s speed-test servers at
+    <code>https://speed.cloudflare.com</code>, and may also be made to the ToolsLibrary-owned
+    server at <code>https://toolslibrary.net</code>, which is used as a fallback.
   </p>
   <p>Results are approximate. They are not laboratory measurements or guaranteed ISP line rates.</p>
 
   <h2>3. Information processed during a speed test</h2>
-  <p>When you run a test, the app makes HTTPS requests to ToolsLibrary endpoints:</p>
+  <p>When you run a test, the app makes HTTPS requests to a test server at a base address (<code>{base}</code>):</p>
   <ul>
-    <li><code>GET https://toolslibrary.net/__down?bytes=N</code> (latency samples and download measurement)</li>
-    <li><code>POST https://toolslibrary.net/__up</code> (upload measurement using generated binary test data)</li>
+    <li><code>GET {base}/__down?bytes=N</code> (latency samples and download measurement)</li>
+    <li><code>POST {base}/__up</code> (upload measurement using generated binary test data)</li>
   </ul>
+  <p>
+    <code>{base}</code> is usually <code>https://speed.cloudflare.com</code>. The app may also contact
+    <code>https://toolslibrary.net</code> as a fallback, and it may briefly contact both while
+    choosing a server. A connection-stability test uses the same <code>/__down?bytes=0</code>
+    request to <code>https://toolslibrary.net</code>.
+  </p>
   <p>
     The upload body is <strong>generated on the device for measurement purposes</strong>.
     It is not your personal files, photos, messages, or documents.
   </p>
   <p>
-    Like any HTTPS connection to a server, the ToolsLibrary test server can see standard
-    connection metadata necessary to deliver the response, which typically includes your
-    device’s public IP address, approximate timing/size of the transfer, and ordinary
-    HTTP request metadata. ToolsLibrary operates these endpoints to provide the speed test.
-    ToolsLibrary does not use that connection metadata to build an advertising profile.
+    Like any HTTPS connection, the server that receives the request can see standard
+    connection data needed to complete it. That typically includes the device’s public
+    IP address, approximate timing and size of the transfer, and ordinary request headers.
+    The app does not attach an advertising identifier or a ToolsLibrary account identifier
+    to these requests.
   </p>
   <p>
-    Based on the current server design described for these probes, the upload body is not
-    retained as a long-term content store for the test payload.
+    Cloudflare’s processing of that connection data is described in
+    <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s Privacy Policy</a>.
+    ToolsLibrary operates the fallback endpoints at <code>https://toolslibrary.net</code>
+    to provide the speed test. ToolsLibrary does not use that connection metadata to
+    build an advertising profile.
+  </p>
+  <p>
+    Based on the current server design described for ToolsLibrary’s fallback probes,
+    the upload body sent to <code>https://toolslibrary.net</code> is not retained as a
+    long-term content store for the test payload.
   </p>
 
   <h2>4. What stays on your device</h2>
@@ -91,7 +107,7 @@
   <h2>5. Permissions</h2>
   <p>The app requests:</p>
   <ul>
-    <li><strong>INTERNET</strong> — required to contact the ToolsLibrary test server and to load advertisements when allowed</li>
+    <li><strong>INTERNET</strong> — required to contact Cloudflare’s speed-test servers (the main test server) and the ToolsLibrary-owned fallback server at <code>https://toolslibrary.net</code>, and to load advertisements when allowed</li>
     <li><strong>ACCESS_NETWORK_STATE</strong> — to detect connectivity / network type on the device</li>
     <li><strong>POST_NOTIFICATIONS</strong> — to show a notification for a test you scheduled, after you allow notifications</li>
     <li><strong>RECEIVE_BOOT_COMPLETED</strong> — to restore a scheduled speed-test reminder after the device restarts</li>
@@ -116,9 +132,9 @@
   </ul>
   <p>
     Ads are suppressed while a speed test, stability test, or LAN scan measurement is actively running,
-    according to the app’s placement rules. The app may also have rewarded / rewarded-interstitial
-    ad unit IDs configured in AdMob; those formats are not currently presented as rewarded unlock ads
-    in the user interface.
+    according to the app’s placement rules. The app may also show a rewarded advertisement when you choose to unlock certain features:
+    Connection Health, Scheduled Tests, Auto Refresh, Outage Alerts, the Connection Stability test,
+    Service Status Checker, and ISP Plan vs Actual.
   </p>
   <p>
     Before requesting an ad, the app uses Google’s User Messaging Platform (UMP) SDK.
@@ -155,7 +171,8 @@
     The app does not integrate Firebase, Google Analytics, or a crash-reporting SDK.
     Speed measurements are not sent to Ookla, Fast.com, or M-Lab client libraries.
     Networking for the speed test uses the open-source OkHttp client library to
-    communicate with <code>https://toolslibrary.net</code>.
+    communicate with Cloudflare’s speed-test servers at <code>https://speed.cloudflare.com</code>
+    as the main server, and with <code>https://toolslibrary.net</code> as a fallback.
   </p>
   <p>
     If you install the app from Google Play, Google Play and Android system services may
@@ -227,7 +244,8 @@
   <p>
     Internet Speed Test (Android)<br />
     Package: <code>net.toolslibrary.internetspeedtest</code><br />
-    Test server: <a href="https://toolslibrary.net/">https://toolslibrary.net/</a><br />
+    Main test server: <a href="https://speed.cloudflare.com">https://speed.cloudflare.com</a><br />
+    Fallback test server: <a href="https://toolslibrary.net/">https://toolslibrary.net/</a><br />
     Privacy contact: <a href="mailto:support@toolslibrary.net">support@toolslibrary.net</a>
   </p>
 </main>
