@@ -16,7 +16,7 @@
 <body>
 <main>
   <h1>Privacy Policy — Internet Speed Test</h1>
-  <p class="updated">Last updated: November 14, 2026</p>
+  <p class="updated">Last updated: December 30, 2026</p>
 
   <p>
     This Privacy Policy describes how the standalone Android application
@@ -54,8 +54,8 @@
   <p>
     <code>{base}</code> is usually <code>https://speed.cloudflare.com</code>. The app may also contact
     <code>https://toolslibrary.net</code> as a fallback, and it may briefly contact both while
-    choosing a server. A connection-stability test uses the same <code>/__down?bytes=0</code>
-    request to <code>https://toolslibrary.net</code>.
+    choosing a server. A connection-stability test, and the ping measured while a
+    test is downloading or uploading, use the same <code>/__down?bytes=0</code> request to these servers.
   </p>
   <p>
     The upload body is <strong>generated on the device for measurement purposes</strong>.
@@ -81,9 +81,17 @@
     long-term content store for the test payload.
   </p>
 
+  <p>
+    Some tools contact other servers when you use them. The streaming test downloads test data from
+    Cloudflare. The website test contacts the website you choose. The service status checker contacts the
+    listed services and their public status pages. Network details ask Cloudflare for your public IP address
+    and internet provider name. Each of those servers can see ordinary connection data, including your public IP address.
+  </p>
+
   <h2>4. What stays on your device</h2>
   <p>
-    Speed-test results can be saved in a local history database on the device.
+    Speed-test results can be saved in a local history database on the device, together with the
+    name of the internet provider used for the test when it can be detected.
     The app can also store an internet-plan note, a test-spot name, renamed local-network
     device labels, and a schedule for later tests on the device. This history is not uploaded
     to a ToolsLibrary account. There is no sign-in and no cloud sync of that history.
@@ -95,7 +103,7 @@
   <p>
     Network type classification (for example Wi‑Fi vs cellular) uses Android
     <code>ConnectivityManager</code> / <code>NetworkCapabilities</code> on the device.
-    The app does not request location permission for this. A Wi‑Fi name is stored with
+    This does not need location permission. A Wi‑Fi name is stored with
     a result only when Android itself returns one. On most devices that name is redacted
     unless the system already allows it.
   </p>
@@ -111,11 +119,12 @@
     <li><strong>ACCESS_NETWORK_STATE</strong> — to detect connectivity / network type on the device</li>
     <li><strong>POST_NOTIFICATIONS</strong> — to show a notification for a test you scheduled, after you allow notifications</li>
     <li><strong>RECEIVE_BOOT_COMPLETED</strong> — to restore a scheduled speed-test reminder after the device restarts</li>
+    <li><strong>ACCESS_FINE_LOCATION / ACCESS_COARSE_LOCATION</strong> — optional. Asked only in the Signal Strength Meter, because Android requires it to show the Wi‑Fi name and signal details. The app does not use it to work out where you are and does not send your location to ToolsLibrary. The other tests work without it</li>
   </ul>
   <p>
     The Google Mobile Ads SDK also declares <strong>AD_ID</strong>
     (<code>com.google.android.gms.permission.AD_ID</code>) so it can read the Android
-    advertising ID when ads are requested. The app does not declare location, contacts,
+    advertising ID when ads are requested. The app does not declare contacts,
     phone-state, camera, microphone, photos, or broad file permissions for the speed test.
   </p>
 
@@ -127,14 +136,13 @@
   </p>
   <ul>
     <li>a banner on the home / tools experience when the screen is idle or showing a completed result</li>
-    <li>interstitial ads at selected moments (for example after opening Trends, after certain feature access, after a completed speed test, or after a LAN scan)</li>
-    <li>a native ad card on a completed speed-test result when that placement is allowed</li>
+    <li>interstitial ads at selected moments (after some completed speed tests, after a completed stability test, or after you save an internet plan)</li>
+    <li>native ad cards on the home screen, on a completed speed-test result, and in some lists such as Tools and History</li>
   </ul>
   <p>
     Ads are suppressed while a speed test, stability test, or LAN scan measurement is actively running,
     according to the app’s placement rules. The app may also show a rewarded advertisement when you choose to unlock certain features:
-    Connection Health, Scheduled Tests, Auto Refresh, Outage Alerts, the Connection Stability test,
-    Service Status Checker, and ISP Plan vs Actual.
+    Connection Health, Scheduled Tests, Auto Refresh, and Outage Alerts.
   </p>
   <p>
     Before requesting an ad, the app uses Google’s User Messaging Platform (UMP) SDK.
@@ -180,11 +188,25 @@
     ToolsLibrary’s speed-test measurement traffic.
   </p>
 
-  <h2>7. Accounts and personal information</h2>
+  <h2>7. Accounts, feedback, and purchases</h2>
   <p>
-    The current app does not provide a ToolsLibrary user account, sign-in, profile, or
-    payment flow inside the app. It does not ask you to enter your name, email, or other
-    identity details to run a speed test.
+    The app does not provide a ToolsLibrary user account, sign-in, or profile. It does not ask you to
+    enter your name, email, or other identity details to run a speed test.
+  </p>
+  <p>
+    <strong>Feedback and ad reports.</strong> If you choose to send feedback or report an ad from the
+    Support tab, the app sends your message, your email address if you enter one, the app version, Android
+    version, device model, and app language. An ad report also includes the reason you choose and
+    reference details of recently shown ads. The form service <a href="https://web3forms.com/">Web3Forms</a>
+    receives this and forwards it to ToolsLibrary by email. It can also see ordinary connection data,
+    including your IP address. We use it to answer you and to fix problems. Nothing is sent until you tap Send.
+    To ask for a message to be deleted, write to
+    <a href="mailto:support@toolslibrary.net">support@toolslibrary.net</a>.
+  </p>
+  <p>
+    <strong>Premium subscription.</strong> An optional subscription removes ads. Google Play handles the
+    purchase and payment. The app receives the purchase status from Google Play and stores it on the device.
+    ToolsLibrary does not receive your card details.
   </p>
 
   <h2>8. Your choices and deletion</h2>

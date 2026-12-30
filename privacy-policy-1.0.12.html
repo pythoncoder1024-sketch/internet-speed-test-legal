@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy — Internet Speed Test</title>
+  <style>
+    :root{color-scheme:light dark;--bg:#fff;--text:#1f2937;--muted:#6b7280;--card:#f8fafc;--border:#e5e7eb;--link:#2563eb;--heading:#111827}
+    @media(prefers-color-scheme:dark){:root{--bg:#0f172a;--text:#e5e7eb;--muted:#94a3b8;--card:#111827;--border:#334155;--link:#60a5fa;--heading:#f8fafc}}
+    *{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;line-height:1.7;background:var(--bg);color:var(--text)}
+    main{max-width:900px;margin:0 auto;padding:40px 24px 60px}h1,h2{color:var(--heading);line-height:1.3}
+    h1{margin-bottom:8px;font-size:2rem}h2{margin-top:36px;font-size:1.35rem}.updated{color:var(--muted);margin-bottom:28px}
+    p{margin:0 0 16px}ul{padding-left:24px}li{margin-bottom:8px}a{color:var(--link)}strong{color:var(--heading)}
+  </style>
+</head>
+<body>
+<main>
+  <h1>Privacy Policy — Internet Speed Test</h1>
+  <p class="updated">Last updated: December 30, 2026</p>
+
+  <p>
+    This Privacy Policy describes how the standalone Android application
+    <strong>Internet Speed Test</strong> (package name
+    <code>net.toolslibrary.internetspeedtest</code>) handles information.
+    The app is published by ToolsLibrary.
+  </p>
+  <p>Privacy contact: <a href="mailto:support@toolslibrary.net">support@toolslibrary.net</a></p>
+
+  <h2>1. Scope</h2>
+  <p>
+    This policy covers only the standalone <strong>Internet Speed Test</strong> Android app.
+    It does <strong>not</strong> cover the ToolsLibrary multi-tool Android app
+    (<code>net.toolslibrary.app</code>), the ToolsLibrary website at
+    <a href="https://toolslibrary.net/">toolslibrary.net</a>, or other ToolsLibrary products,
+    which have their own notices where applicable.
+  </p>
+
+  <h2>2. What the app does</h2>
+  <p>
+    Internet Speed Test measures an <strong>approximate</strong> connection speed between your
+    device and a test server by running ping, download, and upload measurements when you start a test.
+    Those measurements are made over HTTPS to Cloudflare’s speed-test servers at
+    <code>https://speed.cloudflare.com</code>, and may also be made to the ToolsLibrary-owned
+    server at <code>https://toolslibrary.net</code>, which is used as a fallback.
+  </p>
+  <p>Results are approximate. They are not laboratory measurements or guaranteed ISP line rates.</p>
+
+  <h2>3. Information processed during a speed test</h2>
+  <p>When you run a test, the app makes HTTPS requests to a test server at a base address (<code>{base}</code>):</p>
+  <ul>
+    <li><code>GET {base}/__down?bytes=N</code> (latency samples and download measurement)</li>
+    <li><code>POST {base}/__up</code> (upload measurement using generated binary test data)</li>
+  </ul>
+  <p>
+    <code>{base}</code> is usually <code>https://speed.cloudflare.com</code>. The app may also contact
+    <code>https://toolslibrary.net</code> as a fallback, and it may briefly contact both while
+    choosing a server. A connection-stability test, and the ping measured while a
+    test is downloading or uploading, use the same <code>/__down?bytes=0</code> request to these servers.
+  </p>
+  <p>
+    The upload body is <strong>generated on the device for measurement purposes</strong>.
+    It is not your personal files, photos, messages, or documents.
+  </p>
+  <p>
+    Like any HTTPS connection, the server that receives the request can see standard
+    connection data needed to complete it. That typically includes the device’s public
+    IP address, approximate timing and size of the transfer, and ordinary request headers.
+    The app does not attach an advertising identifier or a ToolsLibrary account identifier
+    to these requests.
+  </p>
+  <p>
+    Cloudflare’s processing of that connection data is described in
+    <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s Privacy Policy</a>.
+    ToolsLibrary operates the fallback endpoints at <code>https://toolslibrary.net</code>
+    to provide the speed test. ToolsLibrary does not use that connection metadata to
+    build an advertising profile.
+  </p>
+  <p>
+    Based on the current server design described for ToolsLibrary’s fallback probes,
+    the upload body sent to <code>https://toolslibrary.net</code> is not retained as a
+    long-term content store for the test payload.
+  </p>
+
+  <p>
+    Some tools contact other servers when you use them. The streaming test downloads test data from
+    Cloudflare. The website test contacts the website you choose. The service status checker contacts the
+    listed services and their public status pages. Network details ask Cloudflare for your public IP address
+    and internet provider name. Each of those servers can see ordinary connection data, including your public IP address.
+  </p>
+
+  <h2>4. What stays on your device</h2>
+  <p>
+    Speed-test results can be saved in a local history database on the device, together with the
+    name of the internet provider used for the test when it can be detected.
+    The app can also store an internet-plan note, a test-spot name, renamed local-network
+    device labels, and a schedule for later tests on the device. This history is not uploaded
+    to a ToolsLibrary account. There is no sign-in and no cloud sync of that history.
+  </p>
+  <p>
+    You can choose to share a completed result or export history through Android’s share sheet.
+    That send is started by you and goes to the app you pick.
+  </p>
+  <p>
+    Network type classification (for example Wi‑Fi vs cellular) uses Android
+    <code>ConnectivityManager</code> / <code>NetworkCapabilities</code> on the device.
+    This does not need location permission. A Wi‑Fi name is stored with
+    a result only when Android itself returns one. On most devices that name is redacted
+    unless the system already allows it.
+  </p>
+  <p>
+    Local network device discovery runs only when you start a scan. Discovery stays on your
+    local network. The app does not upload discovered device lists to ToolsLibrary.
+  </p>
+
+  <h2>5. Permissions</h2>
+  <p>The app requests:</p>
+  <ul>
+    <li><strong>INTERNET</strong> — required to contact Cloudflare’s speed-test servers (the main test server) and the ToolsLibrary-owned fallback server at <code>https://toolslibrary.net</code>, and to load advertisements when allowed</li>
+    <li><strong>ACCESS_NETWORK_STATE</strong> — to detect connectivity / network type on the device</li>
+    <li><strong>POST_NOTIFICATIONS</strong> — to show a notification for a test you scheduled, after you allow notifications</li>
+    <li><strong>RECEIVE_BOOT_COMPLETED</strong> — to restore a scheduled speed-test reminder after the device restarts</li>
+    <li><strong>ACCESS_FINE_LOCATION / ACCESS_COARSE_LOCATION</strong> — optional. Asked only in the Signal Strength Meter, because Android requires it to show the Wi‑Fi name and signal details. The app does not use it to work out where you are and does not send your location to ToolsLibrary. The other tests work without it</li>
+  </ul>
+  <p>
+    The Google Mobile Ads SDK also declares <strong>AD_ID</strong>
+    (<code>com.google.android.gms.permission.AD_ID</code>) so it can read the Android
+    advertising ID when ads are requested. The app does not declare contacts,
+    phone-state, camera, microphone, photos, or broad file permissions for the speed test.
+  </p>
+
+  <h2>6. Advertising, analytics, and third-party SDKs</h2>
+  <p>
+    Release builds use <strong>Google AdMob</strong> (Google Mobile Ads SDK) to show
+    advertisements that support ongoing development. Depending on the screen and feature,
+    the app may show:
+  </p>
+  <ul>
+    <li>a banner on the home / tools experience when the screen is idle or showing a completed result</li>
+    <li>interstitial ads at selected moments (after some completed speed tests, after a completed stability test, or after you save an internet plan)</li>
+    <li>native ad cards on the home screen, on a completed speed-test result, and in some lists such as Tools and History</li>
+  </ul>
+  <p>
+    Ads are suppressed while a speed test, stability test, or LAN scan measurement is actively running,
+    according to the app’s placement rules. The app may also show a rewarded advertisement when you choose to unlock certain features:
+    Connection Health, Scheduled Tests, Auto Refresh, and Outage Alerts.
+  </p>
+  <p>
+    Before requesting an ad, the app uses Google’s User Messaging Platform (UMP) SDK.
+    On launch it refreshes consent information and, where Google’s Privacy &amp; messaging
+    configuration requires it, shows a consent form. If that SDK reports that ads must
+    not be requested, the app does not request one. Where a privacy-options entry is
+    required, Support and About offer <strong>Ad privacy options</strong>. UMP stores the
+    consent choice on the device. The UMP SDK does not use the advertising ID.
+  </p>
+  <p>
+    When an ad is requested, the Google Mobile Ads SDK can collect and share, for
+    advertising, analytics, and fraud prevention:
+  </p>
+  <ul>
+    <li>IP address (which may be used to estimate approximate location)</li>
+    <li>app / ad interactions (such as app launch signals and ad taps)</li>
+    <li>diagnostic information about the app and SDK</li>
+    <li>device or other identifiers, including the Android advertising ID, app set ID, and, if applicable, other identifiers related to signed-in accounts on the device</li>
+  </ul>
+  <p>
+    You can reset or delete the advertising ID in Android settings. Google describes this
+    collection in its
+    <a href="https://developers.google.com/admob/android/privacy/play-data-disclosure">Mobile Ads SDK Play data disclosure</a>
+    for the SDK version used by this app. Ad traffic uses HTTPS (TLS).
+  </p>
+  <p>
+    The app includes the <strong>Meta Audience Network</strong> mediation adapter so AdMob may
+    serve ads from Meta’s Audience Network. When that adapter participates in an ad request,
+    Meta may receive device identifiers, device attributes, networking information such as IP
+    address, and ad-performance information for advertising and measurement. Meta’s processing
+    is described in Meta’s Audience Network / Facebook SDK data-practice materials.
+  </p>
+  <p>
+    The app does not integrate Firebase, Google Analytics, or a crash-reporting SDK.
+    Speed measurements are not sent to Ookla, Fast.com, or M-Lab client libraries.
+    Networking for the speed test uses the open-source OkHttp client library to
+    communicate with Cloudflare’s speed-test servers at <code>https://speed.cloudflare.com</code>
+    as the main server, and with <code>https://toolslibrary.net</code> as a fallback.
+  </p>
+  <p>
+    If you install the app from Google Play, Google Play and Android system services may
+    process installation and update data under Google’s policies. That is separate from
+    ToolsLibrary’s speed-test measurement traffic.
+  </p>
+
+  <h2>7. Accounts, feedback, and purchases</h2>
+  <p>
+    The app does not provide a ToolsLibrary user account, sign-in, or profile. It does not ask you to
+    enter your name, email, or other identity details to run a speed test.
+  </p>
+  <p>
+    <strong>Feedback and ad reports.</strong> If you choose to send feedback or report an ad from the
+    Support tab, the app sends your message, your email address if you enter one, the app version, Android
+    version, device model, and app language. An ad report also includes the reason you choose and
+    reference details of recently shown ads. The form service <a href="https://web3forms.com/">Web3Forms</a>
+    receives this and forwards it to ToolsLibrary by email. It can also see ordinary connection data,
+    including your IP address. We use it to answer you and to fix problems. Nothing is sent until you tap Send.
+    To ask for a message to be deleted, write to
+    <a href="mailto:support@toolslibrary.net">support@toolslibrary.net</a>.
+  </p>
+  <p>
+    <strong>Premium subscription.</strong> An optional subscription removes ads. Google Play handles the
+    purchase and payment. The app receives the purchase status from Google Play and stores it on the device.
+    ToolsLibrary does not receive your card details.
+  </p>
+
+  <h2>8. Your choices and deletion</h2>
+  <p>
+    <strong>Internet Speed Test</strong> by ToolsLibrary does not create a ToolsLibrary user
+    account. Most app data for this product stays on your device.
+  </p>
+  <p><strong>How to delete on-device app data</strong></p>
+  <ol>
+    <li>Open the app and clear test history from History (where available), or</li>
+    <li>On your Android device, open Settings → Apps → Internet Speed Test → Storage → Clear data, or</li>
+    <li>Uninstall the app.</li>
+  </ol>
+  <p>
+    Clearing storage or uninstalling removes locally stored test history, schedules, test spots,
+    plan notes, and related preferences from that device.
+  </p>
+  <p><strong>How to request help with a privacy or deletion request</strong></p>
+  <ol>
+    <li>Email <a href="mailto:support@toolslibrary.net">support@toolslibrary.net</a> from a contact address you control.</li>
+    <li>Include the app name <strong>Internet Speed Test</strong>, the package name
+      <code>net.toolslibrary.internetspeedtest</code>, and what you want deleted or reviewed.</li>
+    <li>We will respond and help route the request for data we control. Advertising identifiers and
+      ad-related data held by Google or Meta are controlled by those companies; we will point you to
+      their privacy / ad-settings tools where applicable.</li>
+  </ol>
+  <p>
+    Where Google’s privacy messaging requires it, you can also open <strong>Ad privacy options</strong>
+    from Support or About in the app. You can reset or delete your Android advertising ID in system
+    settings.
+  </p>
+  <p>
+    We do not operate a cloud ToolsLibrary account profile for this app, so there is no separate
+    “delete account” product flow beyond the on-device steps and the email request process above.
+  </p>
+
+  <h2>9. Children</h2>
+  <p>
+    Internet Speed Test is a general-audience utility and is not directed at children.
+    A device that uses the app may still request an advertisement as described in section 6.
+    The app does not ask children to create an account or to enter their name or email.
+  </p>
+
+  <h2>10. Security</h2>
+  <p>
+    Speed-test and ad-related network traffic use HTTPS. No method of transmission is
+    completely secure. Use official app stores and keep your device updated.
+  </p>
+
+  <h2>11. Changes</h2>
+  <p>
+    We may update this policy as the product evolves. The “Last updated” date at the top
+    of this page will change when we do.
+  </p>
+
+  <h2>12. Contact</h2>
+  <p>
+    Internet Speed Test (Android)<br />
+    Package: <code>net.toolslibrary.internetspeedtest</code><br />
+    Main test server: <a href="https://speed.cloudflare.com">https://speed.cloudflare.com</a><br />
+    Fallback test server: <a href="https://toolslibrary.net/">https://toolslibrary.net/</a><br />
+    Privacy contact: <a href="mailto:support@toolslibrary.net">support@toolslibrary.net</a>
+  </p>
+</main>
+</body>
+</html>
